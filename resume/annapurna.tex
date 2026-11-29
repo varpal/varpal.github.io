@@ -1,0 +1,221 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{charter}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeSubheadingDual}[6]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+      \textit{\small#5} & \textit{\small #6} \\
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt, topsep=1pt, parsep=0pt, label=\textbullet]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\newcommand{\courseList}[1]{
+    \begin{tabular}[t]{@{}l@{\hspace{1.2em}}l@{\hspace{1.2em}}l@{}}
+    #1
+    \end{tabular}
+}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape Varun Pal} \\ \vspace{1pt}
+    \small 408-748-4386 $|$ varunpal.info $|$ \href{https://github.com/varpal}{\underline{github.com/varpal}} $|$ \href{mailto:vpal2@illinois.edu} {\underline{vpal2@illinois.edu}}
+\end{center}
+
+% Apple CoreOS candidate profile -- uncomment for Apple applications
+% \section{Apple CoreOS - Candidate Profile}
+% \small{M.S. Computer Engineering student seeking OS and kernel development internships.}
+% \begin{itemize}[leftmargin=0.25in, itemsep=1pt, topsep=2pt, parsep=0pt]
+%   \resumeItem{Won \textbf{3rd place out of 100 teams} in the ECE 391 OS design competition, building a Unix-like RISC-V OS from scratch}
+%   \resumeItem{\textbf{Head TA for ece391 (Operating Systems)}; previously \textbf{Course Assistant for 3 semesters}}
+%   \resumeItem{Relevant courses: \textbf{ECE 391} Operating Systems, \textbf{CS 423} Advanced OS Design, \textbf{ECE 411} Computer Architecture}
+% \end{itemize}
+% \vspace{-6pt}
+
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheadingDual
+      {University of Illinois Urbana-Champaign}{Urbana-Champaign, IL}
+      {Master of Science in Computer Engineering}{Expected Graduation: Dec 2027}
+      {Bachelor of Science in Computer Engineering}{Graduated: Spring 2026}
+      \resumeItemListStart
+        \resumeItem{GPA: 3.93}
+        \resumeItem{Courses: \courseList{
+          Comp Arch (ece411) & OS Design (ece391, cs423) & Distributed Systems (cs425) \\
+          Data Structures and Algs (cs225) & GPU Programming (ece408) & Computer Networking (ece438) \\
+          Deep Learning for CV (cs444) & Machine Learning (cs446) & Computer Systems Analysis (ece541)
+        }}
+      \resumeItemListEnd
+      \vspace{-10pt}
+  \resumeSubHeadingListEnd
+
+\section{Work Experience}
+
+    \resumeSubHeadingListStart
+    \resumeSubheading
+      {Cisco Systems}{May 2026 -- Aug 2026}
+      {Software Engineering Intern}{San Jose, CA}
+      \resumeItemListStart
+        \resumeItem{Built failure-prediction tooling for optical transceivers using on-device sensor telemetry}
+        \resumeItem{Re-architected MongoDB backend with pre-aggregated daily snapshots, cutting query latency from 16 min to 100 ms and scaling from 10K to 10M devices}
+        % \resumeItem{Replaced O(n) scans over 8.4M raw sensor records with O(1) reads of daily pre-aggregated snapshots; cut storage from O(n$^2$) to O(n) in 95\% of cases (worst case: daily optic swaps), so storage savings grow over time}
+        \resumeItem{Built peer optic discovery, mapping 689 links by parsing LLDP neighbor tables from switches over TCP}
+        \resumeItem{Added Pydantic schema validation and AI-based visual inspection of generated charts to catch upstream data bugs}
+        % \resumeItem{Built reproducible scikit-learn pipeline evaluating peer telemetry for next-day optical forecasts; leakage-resistant splits and a 2K-iteration block bootstrap over 1,284 samples rejected the feature (95\% CI crossed zero)}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Head TA for ece391 (Operating Systems)}{Aug 2026 -- Present}
+      {Head Teaching Assistant}{University of Illinois Urbana-Champaign, IL}
+      \resumeItemListStart
+        \resumeItem{Head TA for 300-student OS course; direct 5 TAs and 30 CAs across exam design, MP releases, and grading}
+        \resumeItem{Developed core Unix-like OS components (Shell, Pipes) for student projects; hold 6 weekly office hours}
+        \resumeItemListEnd
+      \vspace{2pt}
+    \resumeSubheading
+      {RoboVision Lab $|$ \href{https://varunpal.info/research.html}{\textnormal{\small\underline{varunpal.info/research}}}}{May 2024 -- Aug 2025}
+      {Summer Researcher}{University of Illinois Urbana-Champaign, IL}
+      \resumeItemListStart
+        \resumeItem{Researched a generalizable robotic pick-and-place task diffusion policy under the guidance of Prof. Saurabh Gupta}
+        \resumeItem{Trained neural net policy utilizing self and cross attention on DROID dataset in a transformer architecture}
+        \resumeItem{Built distributed training infrastructure with PyTorch DDP, improving GPU utilization from 30\% to 70\% avg}
+        \resumeItem{Developed system for filtering and processing large video datasets (1.7 TB) for training robotic ML policies}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Abbott}{May -- Sep 2023}
+      {Software Engineering Intern}{Santa Clara, CA}
+      \resumeItemListStart
+        \resumeItem{Designed an efficient data parsing algorithm using chunking techniques to process large text data ($>$ 4 GB) from glucose monitoring devices, enabling faster analysis of product performance metrics}
+        \resumeItem{Created a data visualization dashboard using Power BI, providing real-time insights into product testing results}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Project Experience}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{OStrich} $|$ \emph{C, RISC-V, Operating Systems Internals}}{Fall 2024}
+      \resumeItemListStart
+        \resumeItem{Built a RISC-V OS from scratch in C and placed 3rd out of 100 teams in OS design competition}
+        \resumeItem{Implemented OS internals: memory management (paging), concurrency (multi-threaded processes), file system}
+        \resumeItem{Wrote low-level systems software: UART and VGA device drivers, interrupt handling, and real-time scheduling}
+      \resumeItemListEnd
+    
+    \resumeProjectHeading
+      {\textbf{Out-of-Order RISC-V CPU (ece411)} $|$ \emph{SystemVerilog, Computer Architecture, Synopsys}}{Spring 2026}
+      \resumeItemListStart
+        \resumeItem{Designed and tested a 7-stage out-of-order RV32IM CPU with register renaming; 645 MHz, $\sim$200K $\mu$m$^2$ area}
+        \resumeItem{Built LLM waveform debugging tooling for complex issues across the hardware-software boundary; exposed VCD search tools over MCP so every hypothesis was verified against cycle-level waveform evidence}
+        \resumeItem{Implemented 2-way superscalar, split LSQ for out-of-order loads between stores, and gshare branch predictor}
+        % \resumeItem{Built gshare branch predictor with 64-entry BTB achieving 81.3\% branch accuracy (vs. 47.5\% baseline)}
+      \resumeItemListEnd
+      
+    \resumeProjectHeading
+      {\textbf{CUDA CNN Convolution Kernel Optimization} $|$ \emph{CUDA C/C++, Performance Optimization}}{Spring 2025}
+      \resumeItemListStart
+        \resumeItem{Kernel development and performance optimization for LeNet-5 inference on A100 GPUs: matrix unrolling, tiled matrix multiplication, and kernel fusion for sub-50 ms runtime on 10,000 images}
+        % \resumeItem{Profiled GPU performance using Nsight Systems (nsys) and Nsight Compute (ncu)}
+        \resumeItem{Applied CUDA Streams for concurrency, Tensor Cores with Warp Matrix Functions, and FP16 arithmetic}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Distributed Transaction System} $|$ \emph{Go, Distributed Systems, Concurrency Control}}{Spring 2025}
+      \resumeItemListStart
+        \resumeItem{Implemented Raft consensus for leader election and log replication, with sub-5 s failover across replicas}
+        \resumeItem{Built ACID transaction manager with timestamp-ordering concurrency control and two-phase commit}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{FPGA: Plants vs Zombies Video Game} $|$ \emph{SystemVerilog, C, Vivado}}{Spring 2024}
+      \resumeItemListStart
+        \resumeItem{Recreated PvZ on a Spartan-7 FPGA in SystemVerilog and C, debugging with simulation and debug cores}
+        \resumeItem{Built a System-on-Chip design with a MicroBlaze CPU for peripheral control}
+      \resumeItemListEnd
+
+
+  \resumeSubHeadingListEnd
+
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: C, C++, Python, SystemVerilog, Go, CUDA C/C++} \\
+     \textbf{Systems \& Frameworks}{: Linux, Git, Design Verifiction, MongoDB, Docker, Redis, PyTorch, Performance Profiling} \\
+     \textbf{Tools}{: Synopsys Design Compiler (Synthesis), VCS (Simulation), Verdi, Vivado/Vitis, CUDA (Nsight Systems, Nsight Compute), UVM} \\
+     \textbf{AI-Assisted Development}{: Codex, Claude Code, MCP tool servers, LLM agent tooling}
+    }}
+ \end{itemize}
+
+% Original embedded-focused skills (kept for hardware/embedded roles):
+% \section{Technical Skills}
+%  \begin{itemize}[leftmargin=0.15in, label={}]
+%     \small{\item{
+%      \textbf{Embedded Programming}{: C, C++, Real-time Systems, Interrupt Handling, Device Drivers} \\
+%      \textbf{Hardware Protocols}{: UART, SPI, I2C, AXI, FPGA Development (Xilinx Vivado/Vitis)} \\
+%      \textbf{Tools \& Platforms}{: Linux, Git, Docker, System Verilog, Embedded Debugging, Performance Profiling}
+%     }}
+%  \end{itemize}
+
+\end{document}
