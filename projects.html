@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects — Varun Pal</title>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/ostritch/ostritch.css">
+    <script src="/ostritch/ostritch.js" defer></script>
 </head>
 <body>
     <div class="container">
@@ -35,6 +37,33 @@
 
         <h2>OStritch — A RISC-V OS Kernel</h2>
         <img src="/images/OShead.png" alt="OStritch OS Kernel" class="project-img">
+        <p>Try it here: this is the real kernel and its shell, running on an emulated RISC-V board in your browser.</p>
+        <div class="os-demo">
+            <div class="os-bar">
+                <button type="button" data-cmd="./snake">./snake</button>
+                <button type="button" data-cmd="./trek">./trek</button>
+                <button type="button" data-cmd="./rule30">./rule30</button>
+                <button type="button" data-cmd="cat welcome.txt">cat welcome.txt</button>
+                <button type="button" class="os-restart">Restart</button>
+            </div>
+            <div class="os-game">
+                <canvas class="os-screen" width="640" height="480" aria-label="Snake game display"></canvas>
+                <div class="os-pad">
+                    <button type="button" data-key="w" aria-label="Up">&#9650;</button>
+                    <button type="button" data-key="a" aria-label="Left">&#9664;</button>
+                    <button type="button" data-key="s" aria-label="Down">&#9660;</button>
+                    <button type="button" data-key="d" aria-label="Right">&#9654;</button>
+                    <button type="button" data-key="q">Quit</button>
+                </div>
+            </div>
+            <div class="os-console">
+                <div class="os-term" aria-label="OStritch terminal"></div>
+                <textarea class="os-kbd" aria-label="Terminal input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+                <button type="button" class="os-start">Boot OStritch</button>
+            </div>
+            <p class="os-status" role="status"></p>
+            <p class="os-help">Click or tap the terminal to type, and run programs with <code>./name</code>. Steer Snake with WASD or the arrow keys, and press <code>q</code> to quit. <code>./rule30</code> runs until you press Restart.</p>
+        </div>
         <p>Key features:</p>
         <ul>
             <li>Page virtual memory protection</li>
