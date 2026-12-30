@@ -1,4 +1,20 @@
 /* OStritch demo on the projects page */
+
+/* Key features sit to the right of the picture when there is room */
+.os-intro {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0 2rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 700px) {
+    .os-intro {
+        display: block;
+    }
+}
+
 .os-demo {
     max-width: 640px;
     margin: 0.5rem 0 1.5rem;
