@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects — Varun Pal</title>
+    <script>
+        // The world models paper moved to the research page; keep old links working.
+        if (location.hash === '#world-models') location.replace('/research.html#world-models');
+    </script>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/ostritch/ostritch.css">
     <script src="/ostritch/ostritch.js" defer></script>
@@ -19,25 +23,6 @@
         </nav>
 
         <h1>Projects</h1>
-
-        <h2 id="world-models">Hardware Characterization of World Models</h2>
-        <p>
-            Frank Li Fan*, Varun Pal*, Michael Bove*, Tyler Andreas*, Claire Zhu*<br>
-            <small>* Equal contribution</small>
-        </p>
-        <p>
-            <strong>Abstract:</strong>
-            World models allow robots to plan by predicting the outcomes of candidate actions, but searching over many imagined futures makes each decision expensive.
-            We characterize the planning performance of two latent world models with contrasting architectures, TD-MPC2 and DINO-WM, on NVIDIA A40, A100, and H200 GPUs using stage-level profiling and per-kernel roofline analysis.
-            We find that their limitations differ.
-            DINO-WM is limited by GPU execution: its vision transformer predictor accounts for 83.9% of decision latency on Reach-v3 and operates near the memory roof.
-            TD-MPC2 is limited mainly by kernel launch overhead, leaving the A40 idle for approximately 79% of a profiled decision.
-            Targeted optimizations support this diagnosis.
-            CUDA Graph replay reduces TD-MPC2 latency by up to 80.1%, while caching redundant encodings reduces DINO-WM latency by up to 12.8%.
-            Faster hardware also benefits the planners unequally: the H200 is 3.5 to 3.7&times; faster than the A40 for DINO-WM, but only 1.5 to 1.8&times; faster for TD-MPC2.
-            These results show that accelerating world-model planning requires optimizations matched to each model's bottleneck.
-        </p>
-        <p><a href="/world_models_paper.pdf">Read the paper (PDF)</a></p>
 
         <h2>RISC-67 — 2-Way Superscalar Out-of-Order CPU</h2>
         <img src="/images/risc67.png" alt="RISC-67 team logo" class="project-img">
