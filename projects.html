@@ -23,19 +23,21 @@
         <h2 id="world-models">Hardware Characterization of World Models</h2>
         <p>
             Frank Li Fan*, Varun Pal*, Michael Bove*, Tyler Andreas*, Claire Zhu*<br>
-            <small>* Equal contribution. Team project for CS 598 at UIUC, Fall 2026.</small>
+            <small>* Equal contribution</small>
         </p>
         <p>
-            World models let a robot plan by predicting the outcomes of many candidate actions, which makes each decision expensive.
-            We profiled the planners of two world models, DINO-WM (built on DINOv2 features) and TD-MPC2, on NVIDIA A40, A100, and H200 GPUs to find what limits each one.
+            <strong>Abstract:</strong>
+            World models allow robots to plan by predicting the outcomes of candidate actions, but searching over many imagined futures makes each decision expensive.
+            We characterize the planning performance of two latent world models with contrasting architectures, TD-MPC2 and DINO-WM, on NVIDIA A40, A100, and H200 GPUs using stage-level profiling and per-kernel roofline analysis.
+            We find that their limitations differ.
+            DINO-WM is limited by GPU execution: its vision transformer predictor accounts for 83.9% of decision latency on Reach-v3 and operates near the memory roof.
+            TD-MPC2 is limited mainly by kernel launch overhead, leaving the A40 idle for approximately 79% of a profiled decision.
+            Targeted optimizations support this diagnosis.
+            CUDA Graph replay reduces TD-MPC2 latency by up to 80.1%, while caching redundant encodings reduces DINO-WM latency by up to 12.8%.
+            Faster hardware also benefits the planners unequally: the H200 is 3.5 to 3.7&times; faster than the A40 for DINO-WM, but only 1.5 to 1.8&times; faster for TD-MPC2.
+            These results show that accelerating world-model planning requires optimizations matched to each model's bottleneck.
         </p>
-        <ul>
-            <li><strong>DINO-WM is limited by the GPU:</strong> its vision transformer predictor takes 83.9% of decision latency on the Reach-v3 task and runs close to the A40's memory bandwidth limit</li>
-            <li><strong>TD-MPC2 is limited by kernel launches:</strong> the A40 sits idle for about 79% of a profiled decision</li>
-            <li><strong>Up to 80.1% lower latency</strong> for TD-MPC2 with CUDA Graph replay, and <strong>up to 12.8%</strong> for DINO-WM by caching repeated encodings, both with bit-identical outputs</li>
-        </ul>
-        <p>I worked on the DINO-WM hardware-counter profiling on the A40, the planning horizon sweeps on the A40 and A100, and the paper's diagrams and figures.</p>
-        <img src="/images/dino_wm_planning.png" alt="Diagram of DINO-WM planning: a frozen DINOv2 encoder, a vision transformer predictor that rolls out candidate actions, and a planner that keeps the best ones" class="diagram-img">
+        <p><a href="/world_models_paper.pdf">Read the paper (PDF)</a></p>
 
         <h2>RISC-67 — 2-Way Superscalar Out-of-Order CPU</h2>
         <img src="/images/risc67.png" alt="RISC-67 team logo" class="project-img">
